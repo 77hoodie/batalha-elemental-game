@@ -1,0 +1,117 @@
+# ── Flutter / Dart ─────────────────────────────────────────────
+.dart_tool/
+.flutter-plugins
+.flutter-plugins-dependencies
+.packages
+.pub/
+.pub-cache/
+/build/
+/coverage/
+**/doc/api/
+**/.last_build_id
+.widget_preview/
+app.*.symbols
+app.*.map.json
+
+# ── Android / Gradle ───────────────────────────────────────────
+.gradle/
+.kotlin/
+.cxx/
+.externalNativeBuild/
+/android/**/build/
+/android/local.properties
+/android/captures/
+/android/app/debug/
+/android/app/profile/
+/android/app/release/
+/android/app/src/main/java/io/flutter/plugins/GeneratedPluginRegistrant.java
+*.apk
+*.aab
+*.apks
+*.aar
+*.hprof
+
+# ── Apple platforms ───────────────────────────────────────────
+/ios/Pods/
+/ios/.symlinks/
+/ios/Flutter/ephemeral/
+/ios/Flutter/Generated.xcconfig
+/ios/Flutter/flutter_export_environment.sh
+/ios/Flutter/App.framework/
+/ios/Flutter/Flutter.framework/
+/macos/Pods/
+/macos/Flutter/ephemeral/
+**/DerivedData/
+**/xcuserdata/
+*.xcuserstate
+*.ipa
+*.dSYM/
+.swiftpm/
+
+# ── Desktop platform builds ───────────────────────────────────
+/linux/flutter/ephemeral/
+/windows/flutter/ephemeral/
+**/CMakeFiles/
+CMakeCache.txt
+.build/
+
+# ── Firebase / configuração local ──────────────────────────────
+**/google-services.json
+**/GoogleService-Info.plist
+/lib/firebase_options.dart
+.firebaserc
+.firebase/
+firebase-debug*.log
+firestore-debug*.log
+ui-debug*.log
+*.local.json
+.env
+.env.*
+!.env.example
+!.env.sample
+*firebase-adminsdk*.json
+*service-account*.json
+*serviceAccountKey*.json
+*service_account*.json
+
+# ── Assinatura e credenciais ───────────────────────────────────
+key.properties
+keystore.properties
+*.jks
+*.keystore
+*.p12
+*.pfx
+*.pem
+*.key
+
+# ── IDEs / sistema operacional ─────────────────────────────────
+.idea/
+.vscode/
+*.iml
+*.ipr
+*.iws
+.vs/
+.history/
+.atom/
+.DS_Store
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+*.swp
+*.swo
+*.tmp
+*.bak
+*.log
+*.class
+*.pyc
+__pycache__/
+.svn/
+
+# ── Arquivos de distribuição e backups locais ──────────────────
+/*.zip
+/*.7z
+/*.rar
+/*.tar.gz
+
+# Preservar pubspec.lock, .metadata, firebase.json, firestore.rules,
+# código-fonte, assets e configurações de build compartilhadas.

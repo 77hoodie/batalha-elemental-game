@@ -1,0 +1,44 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /matches/{code} {
+      function signedIn() { return request.auth != null; }
+      function participant() {
+        return signedIn() && (resource.data.player1Uid == request.auth.uid || resource.data.player2Uid == request.auth.uid);
+      }
+      function validShape() {
+        let d = request.resource.data;
+        return d.keys().hasOnly(['roomCode','player1Name','player2Name','round','matchNumber','player1Choice','player2Choice','player1Score','player2Score','lastResultSummary','status','winner','player1Uid','player2Uid','updatedAt'])
+          && d.roomCode == code && d.player1Name is string && d.player1Name.size() <= 24
+          && (d.player2Name == null || (d.player2Name is string && d.player2Name.size() <= 24))
+          && d.status in ['waiting','playing','finished','closed']
+          && d.round is int && d.round >= 1 && d.matchNumber is int && d.matchNumber >= 1
+          && d.player1Score is int && d.player1Score >= 0 && d.player1Score <= 3
+          && d.player2Score is int && d.player2Score >= 0 && d.player2Score <= 3
+          && d.player1Choice in [null,'water','fire','air','earth'] && d.player2Choice in [null,'water','fire','air','earth']
+          && d.winner in [null,'player1','player2'] && d.updatedAt == request.time;
+      }
+      // Get por código é necessário para criar/ingressar via transação. Não permite listar salas.
+      allow get: if signedIn();
+      allow list: if false;
+      allow create: if signedIn() && validShape() && code.matches('^[A-Z0-9]{4}$')
+        && request.resource.data.player1Uid == request.auth.uid && request.resource.data.player2Uid == null
+        && request.resource.data.status == 'waiting' && request.resource.data.player2Name == null
+        && request.resource.data.round == 1 && request.resource.data.matchNumber == 1
+        && request.resource.data.player1Score == 0 && request.resource.data.player2Score == 0
+        && request.resource.data.player1Choice == null && request.resource.data.player2Choice == null && request.resource.data.winner == null;
+      allow update: if signedIn() && validShape() && (
+        (resource.data.status == 'waiting' && resource.data.player2Uid == null
+          && request.auth.uid != resource.data.player1Uid && request.resource.data.player2Uid == request.auth.uid
+          && request.resource.data.status == 'playing' && request.resource.data.player2Name is string
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['player2Uid','player2Name','status','lastResultSummary','updatedAt']))
+        || (participant() && request.resource.data.player1Uid == resource.data.player1Uid
+          && request.resource.data.player2Uid == resource.data.player2Uid
+          && request.resource.data.player1Name == resource.data.player1Name
+          && request.resource.data.player2Name == resource.data.player2Name
+          && resource.data.status != 'closed')
+      );
+      allow delete: if false;
+    }
+  }
+}
